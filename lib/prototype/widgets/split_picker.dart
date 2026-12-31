@@ -68,9 +68,9 @@ class SplitPicker extends StatelessWidget {
                               subtitle: Text(day.muscleGroups.join(' · ')),
                               trailing: const Icon(Icons.chevron_right),
                               onTap: () {
-                                Navigator.of(context).pop(
-                                  SplitSelection(split: split, day: day),
-                                );
+                                Navigator.of(
+                                  context,
+                                ).pop(SplitSelection(split: split, day: day));
                               },
                             ),
                         ],

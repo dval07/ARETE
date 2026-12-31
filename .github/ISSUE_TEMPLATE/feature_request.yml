@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest a change or a new feature for ARETE.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ARETE follows a milestone roadmap. Small, focused ideas are easier to plan and ship. Read `docs/ROADMAP.md` first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the user need, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behaviour you want.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Which milestone does this belong to?
+      options:
+        - Milestone 02 - First Blood
+        - Milestone 03 - Memory
+        - Milestone 04 - Progression
+        - Milestone 05 - Ascension
+        - Milestone 06 - The Oracle
+        - Milestone 07 - The Empire
+        - Milestone 08 - Release
+        - Not sure
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues first.
+          required: true
+        - label: This fits the ARETE philosophy and design system.
+          required: false

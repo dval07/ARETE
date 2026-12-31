@@ -59,21 +59,21 @@ class WorkoutListScreen extends StatelessWidget {
           body: !store.isLoaded
               ? const Center(child: CircularProgressIndicator())
               : workouts.isEmpty
-                  ? _EmptyState(onCreate: () => _openEditor(context, null))
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-                      itemCount: workouts.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 8),
-                      itemBuilder: (context, index) {
-                        final workout = workouts[index];
-                        return _WorkoutCard(
-                          workout: workout,
-                          onTap: () => _openEditor(context, workout),
-                          onEdit: () => _openEditor(context, workout),
-                          onDelete: () => _confirmDelete(context, workout),
-                        );
-                      },
-                    ),
+              ? _EmptyState(onCreate: () => _openEditor(context, null))
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+                  itemCount: workouts.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    final workout = workouts[index];
+                    return _WorkoutCard(
+                      workout: workout,
+                      onTap: () => _openEditor(context, workout),
+                      onEdit: () => _openEditor(context, workout),
+                      onDelete: () => _confirmDelete(context, workout),
+                    );
+                  },
+                ),
         );
       },
     );
@@ -118,7 +118,10 @@ class _WorkoutCard extends StatelessWidget {
                   color: colors.primaryContainer,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(Icons.fitness_center, color: colors.onPrimaryContainer),
+                child: Icon(
+                  Icons.fitness_center,
+                  color: colors.onPrimaryContainer,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -200,7 +203,11 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.fitness_center, size: 64, color: theme.colorScheme.outline),
+            Icon(
+              Icons.fitness_center,
+              size: 64,
+              color: theme.colorScheme.outline,
+            ),
             const SizedBox(height: 16),
             Text('No workouts yet', style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),

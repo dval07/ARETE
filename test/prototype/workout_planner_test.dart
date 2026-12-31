@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:workout_planner/main.dart';
-import 'package:workout_planner/services/storage.dart';
-import 'package:workout_planner/state/planner_store.dart';
+import 'package:arete/prototype/services/storage.dart';
+import 'package:arete/prototype/state/planner_store.dart';
+import 'package:arete/prototype/workout_planner_app.dart';
 
 void main() {
   setUp(() {
@@ -25,8 +25,9 @@ void main() {
     expect(find.text('No workouts yet'), findsOneWidget);
   });
 
-  testWidgets('creates a workout with a split and an exercise, then saves it',
-      (tester) async {
+  testWidgets('creates a workout with a split and an exercise, then saves it', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 1400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -71,6 +72,9 @@ void main() {
     expect(reloaded.workouts.first.splitId, 'split-push-pull-legs');
     expect(reloaded.workouts.first.dayName, 'Push');
     expect(reloaded.workouts.first.exercises, hasLength(1));
-    expect(reloaded.workouts.first.exercises.first.exerciseId, 'ex-bench-press');
+    expect(
+      reloaded.workouts.first.exercises.first.exerciseId,
+      'ex-bench-press',
+    );
   });
 }

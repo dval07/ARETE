@@ -26,7 +26,8 @@ class _WorkoutEditorScreenState extends State<WorkoutEditorScreen> {
   void initState() {
     super.initState();
     _isNew = widget.workout == null;
-    _workout = widget.workout?.copy() ??
+    _workout =
+        widget.workout?.copy() ??
         Workout(id: widget.store.newId('workout'), name: '');
     _nameController = TextEditingController(text: _workout.name);
   }
@@ -122,8 +123,8 @@ class _WorkoutEditorScreenState extends State<WorkoutEditorScreen> {
                 day != null
                     ? 'Focus: ${day.muscleGroups.join(', ')}'
                     : (split != null
-                        ? split.description
-                        : 'Tap to pick a split and day'),
+                          ? split.description
+                          : 'Tap to pick a split and day'),
               ),
               trailing: const Icon(Icons.chevron_right),
               onTap: _pickSplit,
@@ -164,9 +165,7 @@ class _WorkoutEditorScreenState extends State<WorkoutEditorScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: _ExerciseCard(
-                  key: ValueKey(
-                    '${_workout.exercises[i].exerciseId}-$i',
-                  ),
+                  key: ValueKey('${_workout.exercises[i].exerciseId}-$i'),
                   entry: _workout.exercises[i],
                   exercise: widget.store.exerciseById(
                     _workout.exercises[i].exerciseId,
