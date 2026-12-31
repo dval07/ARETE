@@ -95,6 +95,22 @@ build/app/outputs/flutter-apk/app-release.apk
 
 The application ID is still the template value `com.example.workout_planner`. It must change before any public store release. Release builds also still use debug signing; proper signing is planned for Milestone 08.
 
+### Web preview
+
+The app also builds for the browser. Use this for quick review only; the main target is Android.
+
+```bash
+flutter run -d chrome
+```
+
+To make a release web build:
+
+```bash
+flutter build web --release
+```
+
+The output is in `build/web/`. Serve that folder with any static web server to open it in a browser.
+
 ### Checks
 
 ```bash
