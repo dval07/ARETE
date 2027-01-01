@@ -1,6 +1,6 @@
 # ARETE Architecture
 
-This document records the current architecture and the decisions behind it. It describes Milestone 01 as built, and marks later parts as planned.
+This document records the current architecture and the decisions behind it. It describes Milestones 01 and 02 and Development Loop 02 (Ascension) as built, and marks later parts as planned.
 
 ## Goals
 
@@ -26,21 +26,45 @@ lib/
     theme/
       arete_colors.dart      Five core colours and derived tints
       arete_tokens.dart      Spacing, radius, gradient, and motion tokens
-      arete_typography.dart  Cinzel and Inter text styles
+      arete_typography.dart  Pixelify Sans display and Inter body text styles
       arete_theme.dart       Dark Material 3 ThemeData
   core/
+    providers.dart           sharedPreferencesProvider override point
+    utils/ids.dart           Device-side ID generator
     widgets/
+      arete_brand_header.dart
       arete_emblem.dart      Code-drawn coin and laurel emblem
       ornamental_divider.dart
       arete_page.dart        Shared header, empty-state card, tagline
+      pixel_art.dart         Nearest-neighbour asset image widget
   features/
-    pantheon/presentation/
-    arena/presentation/
-    armory/presentation/
+    onboarding/
+      domain/                UserProfile model
+      application/           profileProvider (load, first-run gate, save)
+      presentation/          Three-step onboarding screen
+    armory/
+      domain/                Exercise model, 41 presets, filter helper
+      data/                  Custom exercises, favourites, recent list
+      application/           exerciseLibraryProvider
+      presentation/          Armory library, picker, details, custom dialog
+    arena/
+      domain/                Splits, Routine, ActiveWorkout, LastPerformance
+      data/                  Routines, active session, last performance
+      application/           Routines, active workout, rest timer providers
+      presentation/          Arena, routine editor, active workout, split picker
+    ascension/
+      domain/                Epley 1RM, lift standards, scores, ranks, records
+      data/                  Assessment, strength records, rank history
+      application/           ascensionProvider and rank progression
+      presentation/          Ascension screen, assessment editor, widgets
+    pantheon/presentation/   Rank card and Ascension entry point
     chronicles/presentation/
     legacy/presentation/
   prototype/                 Old local-only workout planner (reference)
-assets/fonts/                Cinzel, Inter, and their OFL licence files
+assets/fonts/                Pixelify Sans, Inter, and their OFL licence files
+assets/images/pixel_art/     Emblems, scenes, achievements, empty states
+tool/pixel_art/              Scripts that draw or process pixel-art assets
+supabase/migrations/         Staged SQL and RLS (not applied yet)
 docs/                        Architecture, design system, roadmap
 ```
 
@@ -73,7 +97,9 @@ The destination list in `arete_bottom_bar.dart` and the branch list in `router.d
 
 ### ADR-004: Local-first, cloud later
 
-Milestone 03 will add a local SQLite database with Drift. The local database will be the source of truth for the device. Screens will read from local data. Cloud sync will be a background process, not a requirement for logging a workout.
+Local data is JSON in `shared_preferences` under `arete.*` keys. Repository classes in each feature own the keys, and Riverpod controllers own the in-memory state. Screens do not read preferences directly. Ascension added new keys and left all Milestone 02 keys unchanged, so existing routines, active workouts, and last performance keep working.
+
+Development Loop 02 also staged `supabase/migrations/20270101000000_ascension.sql` with four tables, indexes, and Row Level Security. No Supabase client or key is in the app yet, and the migration is not applied because no Supabase project is linked. When Milestone 07 adds sync, the migration will be applied and the app will call Supabase. The staged tables do not store current rank or score: those are derived from records and `AscensionConfig`.
 
 Planned sync rules for Milestone 07:
 
@@ -85,13 +111,35 @@ Planned sync rules for Milestone 07:
 
 None of the database or sync code exists yet.
 
-### ADR-005: Bundled fonts, drawn ornaments
+### ADR-005: Bundled fonts, drawn ornaments, pixel art
 
-Cinzel and Inter are bundled as variable font files with their OFL licence files. The app does not fetch fonts at runtime. Ornaments are drawn with `CustomPainter`. This keeps the app fully offline and keeps the visual identity consistent.
+Pixelify Sans (display) and Inter (body) are bundled as variable font files with their OFL licence files. The app does not fetch fonts at runtime. Ornaments are drawn with `CustomPainter`. Pixel-art emblems, scenes, achievements, and empty states are bundled in `assets/images/pixel_art/` and shown through `PixelArt` with `FilterQuality.none`. This keeps the app fully offline and keeps the visual identity consistent.
 
 ### ADR-006: Keep the prototype isolated
 
-The first local-only planner is in `lib/prototype/`. It uses the old `shared_preferences` JSON storage and its own `PlannerStore`. ARETE does not import it yet. Milestone 02 will move the useful exercise and routine ideas into Armory and Arena with the new architecture. The prototype tests remain in `test/prototype/`.
+The first local-only planner is in `lib/prototype/`. It uses the old `shared_preferences` JSON storage and its own `PlannerStore`. ARETE does not import it. Milestone 02 moved the useful exercise, split, routine, and logging ideas into Armory and Arena with the new architecture. The prototype tests remain in `test/prototype/` until the folder is deleted in a later cleanup.
+
+### ADR-007: Onboarding gate at the app root
+
+`AreteApp` watches `profileProvider`. While the profile loads it shows a small startup screen. When no profile exists it shows onboarding. When a profile exists it shows the GoRouter app. This keeps first-run logic out of the router and avoids fake data in the shell.
+
+### ADR-008: Session persistence and rest timer
+
+The active workout is saved on every change, and the rest timer runs in its own provider that is disposed when the workout screen closes. This keeps a sudden app close from losing logged sets without keeping a timer alive in the background.
+
+### ADR-009: Derived ranks from strength records
+
+ASCENSION stores an assessment, strength records, and rank events. Current rank and current score are always recalculated by `AscensionSummary` from the records, body weight, and `AscensionConfig`; they are never stored. Scores compare estimated one-rep max with body weight, using the Epley formula and provisional lift ratios. The formulas are documented as a game mechanic, not an official classification.
+
+Only completed working sets with 1–12 reps and 1–500 kg count, and only for the five benchmark lifts. The finish dialog previews new strength records before saving, and records can be edited or deleted on the Ascension screen. This guards against accidental promotions and lets users correct mistakes. Rank thresholds live in `AscensionConfig.defaultThresholds` for easy retuning.
+
+### ADR-010: Design document is the source of truth
+
+`docs/DESIGN_SYSTEM.md` records the fixed design rules and separates them from open `[USER DECISION REQUIRED]` choices. A design change updates the code and the document in the same commit. Pixel-art provenance is recorded there and in `assets/images/pixel_art/README.md`.
+
+### ADR-011: Pixel-art pipeline
+
+Rank emblems, scenes, achievement symbols, and empty states are generated by two scripts in `tool/pixel_art/`. Three emblems come from AI image generation, cropped and keyed onto transparency; the rest are drawn procedurally with the shared ARETE palette, logical grid, 1 px outline, and x2 nearest-neighbour export. The Flutter widget uses `Image.asset` with `FilterQuality.none`.
 
 ## Planned backend boundary
 
@@ -109,7 +157,11 @@ The Flutter client must never hold:
 
 The Oracle (Milestone 06) will call a Supabase Edge Function. The function holds the AI provider key, checks the user, builds the prompt, and returns a structured suggestion. The app shows that output as a suggestion, not medical advice.
 
-## Planned database tables
+## Database tables
+
+Staged in `supabase/migrations/20270101000000_ascension.sql` (not applied yet):
+
+`strength_assessments`, `strength_assessment_lifts`, `strength_records`, `rank_history`. Each has a primary key, `user_id` referencing `auth.users`, timestamps, indexes, and Row Level Security limited to `auth.uid() = user_id`. Estimated one-rep max is a stored generated column. Current rank and score are not stored.
 
 Milestone 07 will add migrations for:
 
@@ -131,6 +183,7 @@ Android changes must also build a debug APK. CI does this on every push and pull
 ## Open decisions
 
 - Permanent Android application ID and store identity. The current ID is `com.example.workout_planner`.
+- Design choices listed as `[USER DECISION REQUIRED]` in `docs/DESIGN_SYSTEM.md`.
 - Final local database schema and sync conflict policy (Milestone 03 and 07).
 - AI provider and function contract (Milestone 06).
 - Social privacy model (Milestone 07).

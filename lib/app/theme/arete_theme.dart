@@ -26,6 +26,7 @@ abstract final class AreteTheme {
     );
 
     final textTheme = AreteTypography.textTheme();
+    const inputRadius = BorderRadius.all(Radius.circular(8));
 
     return ThemeData(
       useMaterial3: true,
@@ -49,6 +50,78 @@ abstract final class AreteTheme {
         titleTextStyle: textTheme.titleLarge,
       ),
       iconTheme: const IconThemeData(color: AreteColors.marbleIvory),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AreteColors.imperialGold,
+        linearTrackColor: AreteColors.bronzeLine,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(textStyle: textTheme.labelLarge),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(textStyle: textTheme.labelLarge),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(textStyle: textTheme.labelLarge),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        labelStyle: textTheme.bodyMedium?.copyWith(
+          color: AreteColors.mutedMarble,
+        ),
+        floatingLabelStyle: textTheme.bodySmall?.copyWith(
+          color: AreteColors.imperialGold,
+          letterSpacing: 0.4,
+        ),
+        helperStyle: textTheme.bodySmall?.copyWith(
+          color: AreteColors.mutedMarble,
+        ),
+        border: const OutlineInputBorder(
+          borderRadius: inputRadius,
+          borderSide: BorderSide(color: AreteColors.bronzeLine),
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: inputRadius,
+          borderSide: BorderSide(color: AreteColors.bronzeLine),
+        ),
+        focusedBorder: const OutlineInputBorder(
+          borderRadius: inputRadius,
+          borderSide: BorderSide(color: AreteColors.imperialGold, width: 1.5),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AreteColors.raisedSurface,
+        selectedColor: AreteColors.darkBronze,
+        checkmarkColor: AreteColors.imperialGold,
+        side: const BorderSide(color: AreteColors.bronzeLine),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        labelStyle: textTheme.bodySmall,
+        secondaryLabelStyle: textTheme.bodySmall,
+      ),
+      cardTheme: CardThemeData(
+        color: AreteColors.raisedSurface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: AreteColors.bronzeLine),
+        ),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AreteColors.raisedSurface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+        ),
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AreteColors.raisedSurface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      snackBarTheme: const SnackBarThemeData(
+        backgroundColor: AreteColors.highSurface,
+        contentTextStyle: TextStyle(color: AreteColors.marbleIvory),
+        behavior: SnackBarBehavior.floating,
+      ),
     );
   }
 }

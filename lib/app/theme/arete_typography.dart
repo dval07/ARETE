@@ -4,62 +4,64 @@ import 'arete_colors.dart';
 
 /// ARETE type scale.
 ///
-/// Cinzel carries the classical display voice. Inter carries functional text.
-/// Both are bundled variable fonts, so they work without a network.
+/// Pixelify Sans carries the retro-fantasy display voice. Inter carries
+/// functional text and numbers. Both are bundled variable fonts, so they work
+/// without a network. Inter body styles use tabular figures so weights and reps
+/// do not jump while they change.
 abstract final class AreteTypography {
-  static const String displayFamily = 'Cinzel';
+  static const String displayFamily = 'Pixelify Sans';
   static const String bodyFamily = 'Inter';
 
   static TextTheme textTheme() {
     return TextTheme(
       displayLarge: _display(
-        44,
-        FontWeight.w600,
-        600,
-        height: 1.08,
-        letterSpacing: 1.2,
+        40,
+        FontWeight.w700,
+        700,
+        height: 1.12,
+        letterSpacing: 0.6,
       ),
       displayMedium: _display(
-        36,
-        FontWeight.w600,
-        600,
-        height: 1.1,
-        letterSpacing: 1.0,
+        34,
+        FontWeight.w700,
+        700,
+        height: 1.14,
+        letterSpacing: 0.5,
       ),
       displaySmall: _display(
-        30,
-        FontWeight.w600,
-        600,
-        height: 1.14,
-        letterSpacing: 0.8,
+        28,
+        FontWeight.w700,
+        700,
+        height: 1.16,
+        letterSpacing: 0.4,
       ),
       headlineLarge: _display(
-        28,
+        26,
         FontWeight.w600,
         600,
-        height: 1.16,
-        letterSpacing: 0.7,
+        height: 1.18,
+        letterSpacing: 0.4,
       ),
       headlineMedium: _display(
-        24,
+        22,
         FontWeight.w600,
         600,
         height: 1.2,
-        letterSpacing: 0.6,
+        letterSpacing: 0.3,
       ),
       headlineSmall: _display(
-        21,
+        19,
         FontWeight.w600,
         600,
         height: 1.22,
-        letterSpacing: 0.5,
+        letterSpacing: 0.3,
       ),
       titleLarge: _display(
-        18,
+        17,
         FontWeight.w600,
         600,
         height: 1.25,
-        letterSpacing: 0.4,
+        letterSpacing: 0.2,
       ),
       titleMedium: _body(16, FontWeight.w600, 600, height: 1.3),
       titleSmall: _body(14, FontWeight.w600, 600, height: 1.3),
@@ -123,6 +125,7 @@ abstract final class AreteTypography {
         FontVariation('wght', wght),
         const FontVariation('opsz', 14),
       ],
+      fontFeatures: const [FontFeature.tabularFigures()],
       height: height,
       letterSpacing: letterSpacing,
       color: AreteColors.marbleIvory,

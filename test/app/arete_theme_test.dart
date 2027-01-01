@@ -42,7 +42,7 @@ void main() {
       expect(tokens.goldGradient.colors, hasLength(2));
     });
 
-    test('uses Cinzel for display text and Inter for body text', () {
+    test('uses Pixelify Sans for display text and Inter for body text', () {
       final text = AreteTheme.dark().textTheme;
 
       expect(text.displayLarge?.fontFamily, AreteTypography.displayFamily);

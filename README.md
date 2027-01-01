@@ -8,28 +8,36 @@ ARETE is a premium, open-source strength training and fitness tracker for Androi
 
 ## Project status
 
-ARETE is in early development. **Milestone 01 - Foundation is complete.** The app has its visual language, five-tab navigation shell, and project infrastructure. It does **not** track workouts yet.
+ARETE is in early development. **Milestone 02 - First Blood and Development Loop 02 - Ascension are complete** (version `0.3.0+3`). The app tracks workouts on the device, and now gives a strength-based rank from Mortal to Titan.
 
 | Area | Status |
 | --- | --- |
 | Local-only workout planner prototype | Kept as a reference in `lib/prototype/` |
 | Milestone 01 - Foundation | Complete: design system, navigation, Riverpod, GoRouter, docs, CI |
-| Milestone 02 - First Blood | Next: onboarding, exercise library, routines, active workout |
-| Milestones 03-08 | Planned |
+| Milestone 02 - First Blood | Complete: onboarding, exercise library, routines, active workout |
+| Development Loop 02 - Ascension | Complete: strength ranking, design system document, typography, pixel art |
+| Milestone 03 - Memory | Next: Drift database, workout history |
+| Milestones 04-08 | Planned |
 
 ### What works now
 
-- ARETE launches with five primary tabs: Pantheon, Arena, Armory, Chronicles, and Legacy.
-- The bottom bar keeps its state and uses GoRouter branches.
-- The dark design system applies the ARETE colours, Cinzel and Inter fonts, spacing tokens, and code-drawn ornaments.
-- `flutter analyze` and the test suite cover the theme, routing, navigation, and the old prototype.
+- ARETE opens with a four-step local onboarding: body details, training goal and experience, split, exercises to avoid, and an optional strength assessment. The profile and assessment stay on the device.
+- **Armory** holds 41 built-in exercises with target muscles, equipment, and short form cues. Search, filter by muscle group and equipment, save favourites, see recent exercises, and add custom exercises.
+- **Arena** lets you create routines with a training split and planned sets and reps. Start an empty workout or start from a routine.
+- The **active workout** logs warm-up and working sets with weight, reps, and RPE. It supports supersets, a rest timer, previous performance, and adding exercises during the session. Every change is saved, so a closed app can resume the workout.
+- **Ascension** turns real strength into a rank from Mortal to Acolyte, Spartan, Gladiator, Centurion, Demigod, Olympian, and Titan. It uses body-weight-relative strength, the Epley one-rep max estimate, and five benchmark lifts (bench press, back squat, deadlift, overhead press, barbell row). The assessment is self-reported and optional.
+- The **Ascension screen** shows the current rank and score, progress to the next rank, strongest lifts, weak areas, recent improvements, rank history, and editable lift records. Finishing a workout with a heavier valid benchmark lift offers a new strength record and shows a rank-up celebration when the rank rises. Invalid entries are ignored, and records can be corrected or deleted.
+- The five primary tabs (Pantheon, Arena, Armory, Chronicles, Legacy) keep their state through GoRouter branches. Pantheon shows the current rank card and a link to Ascension.
+- The dark design system applies the ARETE colours, Pixelify Sans display type, Inter body type, spacing tokens, and code-drawn ornaments. Pixel-art emblems, scenes, and empty states are bundled in `assets/images/pixel_art/`.
+- `docs/DESIGN_SYSTEM.md` records the fixed design rules, the pixel-art rules and provenance, and the open design decisions that need owner input.
+- `flutter analyze` and the test suite cover the theme, navigation, onboarding, library, routines, active workout, Ascension scoring, Epley estimates, rank progression, invalid entries, old data compatibility, and the old prototype.
 - GitHub Actions runs analysis, tests, and a debug APK build.
 
 ### Not built yet
 
-Onboarding and accounts, workout logging, the exercise database, the local Drift database, charts, XP and ranks, The Oracle AI coach, and Supabase sync. The five tabs show honest empty states with the milestone that will fill them.
+Accounts and cloud sync, the Drift local database, full workout history, charts, achievements and challenges, The Oracle AI coach, and live Supabase sync. The ASCENSION SQL migration is staged in `supabase/migrations/` but is not applied because no Supabase project is linked yet. Chronicles and Legacy still show honest empty states with the milestone that will fill them.
 
-The old prototype is not reachable from ARETE navigation. It stays as a working reference until its useful parts move into Arena and Armory in Milestone 02.
+The old prototype in `lib/prototype/` is kept as a reference. The app does not import it. Its useful parts now live in Armory and Arena with the new architecture.
 
 ## Design identity
 
@@ -41,9 +49,9 @@ The old prototype is not reachable from ARETE navigation. It stays as a working 
 | Dark Bronze | `#51432D` |
 | War Crimson | `#682D2A` |
 
-Cinzel is used for display headings. Inter is used for functional text. Both fonts are bundled under the SIL Open Font License; licence files are in `assets/fonts/`.
+Pixelify Sans is used for display headings. Inter is used for functional text and workout numbers. Both fonts are bundled under the SIL Open Font License; licence files are in `assets/fonts/`. Pixel-art emblems, scenes, and empty states are in `assets/images/pixel_art/`.
 
-Read [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for colour roles, type, spacing, motion, and accessibility rules.
+Read [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) for colour roles, type, spacing, components, motion, pixel-art rules, provenance, and the design decisions that still need owner input.
 
 ## Architecture
 
@@ -53,9 +61,20 @@ ARETE uses a feature-first layout, Riverpod for state, GoRouter for navigation, 
 lib/
   main.dart                 App entry point and ProviderScope
   app/                      App widget, router, shell, and design system
-  core/widgets/             Shared ARETE widgets and ornaments
-  features/                 One folder per primary section
+  core/                     Shared providers, ID helper, widgets, ornaments
+  features/
+    onboarding/             Local profile and first-run flow
+    armory/                 Exercise library, custom exercises, favourites
+    arena/                  Routines, active workout, rest timer
+    ascension/              Strength assessment, scores, ranks, rank history
+    pantheon/               Rank card and rank entry point
+    chronicles/, legacy/    Placeholder sections
   prototype/                Old local-only planner, kept as reference
+assets/
+  fonts/                    Pixelify Sans, Inter, and their OFL licences
+  images/pixel_art/         Emblems, scenes, achievements, empty states
+supabase/migrations/        Staged SQL and RLS (not applied yet)
+tool/pixel_art/             Scripts that process or draw the pixel art
 ```
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for decisions and planned data flow.
@@ -75,8 +94,8 @@ Follow the [Flutter Android setup guide](https://docs.flutter.dev/platform-integ
 ### Run locally
 
 ```bash
-git clone https://github.com/dval07/ARETE.git
-cd ARETE
+git clone https://github.com/dval07/arete.git
+cd arete
 flutter pub get
 flutter run
 ```
@@ -135,7 +154,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## Security
 
-Do not put private API keys, Supabase service-role keys, passwords, or keystores in the Flutter app or in Git. AI and privileged backend work will run through Supabase Edge Functions. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Do not put private API keys, Supabase service-role keys, passwords, or keystores in the Flutter app or in Git. AI and privileged backend work will run through Supabase Edge Functions. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The staged ASCENSION tables in `supabase/migrations/` enable Row Level Security on every table; they are not applied until a Supabase project is linked.
 
 ## Licence
 
@@ -146,3 +165,5 @@ ARETE is open source under the [MIT License](LICENSE). Copyright (c) 2026 ARETE 
 ARETE is a fitness tracking tool, not a medical device. Training suggestions and AI output are general suggestions, not medical advice. Consult a qualified professional before you start a new training program.
 
 ---
+
+**ARETE - THE PURSUIT OF EXCELLENCE.**

@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/arete_colors.dart';
 import '../../app/theme/arete_tokens.dart';
-import 'arete_emblem.dart';
+import 'arete_brand_header.dart';
 import 'ornamental_divider.dart';
 
 /// Shared layout for the five primary ARETE sections.
@@ -50,7 +50,7 @@ class AretePage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const _BrandHeader(),
+                const AreteBrandHeader(),
                 SizedBox(height: tokens.space7),
                 Text(
                   eyebrow,
@@ -93,45 +93,6 @@ class AretePage extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _BrandHeader extends StatelessWidget {
-  const _BrandHeader();
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-
-    return Row(
-      children: [
-        const AreteEmblem(size: 36),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'ARETE',
-                style: text.labelLarge?.copyWith(
-                  color: AreteColors.imperialGold,
-                  letterSpacing: 3.2,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                'THE PURSUIT OF EXCELLENCE',
-                style: text.labelSmall?.copyWith(
-                  color: AreteColors.mutedMarble,
-                  letterSpacing: 1.1,
-                  height: 1.3,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

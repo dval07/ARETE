@@ -2,7 +2,7 @@ name: arete
 description: "ARETE - The Pursuit of Excellence. A premium, open-source strength training and fitness tracker."
 publish_to: 'none'
 
-version: 0.1.0+1
+version: 0.3.0+3
 
 environment:
   sdk: ^3.14.3
@@ -24,10 +24,13 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  assets:
+    - assets/images/pixel_art/
+
   fonts:
-    - family: Cinzel
+    - family: Pixelify Sans
       fonts:
-        - asset: assets/fonts/Cinzel-Variable.ttf
+        - asset: assets/fonts/PixelifySans-Variable.ttf
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Variable.ttf
