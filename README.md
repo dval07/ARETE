@@ -146,5 +146,3 @@ ARETE is open source under the [MIT License](LICENSE). Copyright (c) 2026 ARETE 
 ARETE is a fitness tracking tool, not a medical device. Training suggestions and AI output are general suggestions, not medical advice. Consult a qualified professional before you start a new training program.
 
 ---
-
-**ARETE - THE PURSUIT OF EXCELLENCE.**
