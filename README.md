@@ -75,8 +75,8 @@ Follow the [Flutter Android setup guide](https://docs.flutter.dev/platform-integ
 ### Run locally
 
 ```bash
-git clone https://github.com/dval07/arete.git
-cd arete
+git clone https://github.com/dval07/ARETE.git
+cd ARETE
 flutter pub get
 flutter run
 ```
